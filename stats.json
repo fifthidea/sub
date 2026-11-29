@@ -1,5 +1,5 @@
 {
-    "updated": "1405/09/08 23:33",
+    "updated": "1405/09/08 23:48",
     "ir_filter": {
         "source": "RIPE NCC",
         "cidr_network_count": 2554,
@@ -7,11 +7,11 @@
         "ipv6_network_count": 578
     },
     "subscriptions": {
-        "sub-full": 8190,
-        "sub-full-echless": 8188,
-        "ir": 1604,
-        "ir-echless": 1602,
-        "ir-actual": 1340
+        "sub-full": 8181,
+        "sub-full-echless": 8179,
+        "ir": 1606,
+        "ir-echless": 1604,
+        "ir-actual": 1342
     },
     "channels": {
         "ConfigsHUB2": {
@@ -20,14 +20,14 @@
             "last_config": "1405/04/15 20:37"
         },
         "ConfigsHUB": {
-            "configs": 1348,
+            "configs": 1352,
             "active": true,
-            "last_config": "1405/09/08 23:29"
+            "last_config": "1405/09/08 23:42"
         },
         "TheFreeConfigs": {
             "configs": 1193,
             "active": true,
-            "last_config": "1405/09/08 23:22"
+            "last_config": "1405/09/08 23:33"
         },
         "persianvpnhub": {
             "configs": 482,
@@ -42,7 +42,7 @@
         "NamiraConfigs": {
             "configs": 294,
             "active": true,
-            "last_config": "1405/09/08 23:26"
+            "last_config": "1405/09/08 23:36"
         },
         "vpnfreev2rayconfig": {
             "configs": 296,
@@ -57,7 +57,7 @@
         "prrofile_purple": {
             "configs": 150,
             "active": true,
-            "last_config": "1405/09/06 23:24"
+            "last_config": "1405/09/08 23:36"
         },
         "RED2RAY": {
             "configs": 299,
@@ -87,17 +87,17 @@
         "GalaxyMVPN": {
             "configs": 1975,
             "active": true,
-            "last_config": "1405/09/08 23:10"
+            "last_config": "1405/09/08 23:40"
         },
         "NamazVPN": {
             "configs": 1967,
             "active": true,
-            "last_config": "1405/09/08 23:29"
+            "last_config": "1405/09/08 23:41"
         },
         "SOSkeyNET": {
             "configs": 1975,
             "active": true,
-            "last_config": "1405/09/08 23:10"
+            "last_config": "1405/09/08 23:40"
         },
         "V2rayBaaz": {
             "configs": 298,
@@ -107,22 +107,22 @@
         "chillguy_vpn": {
             "configs": 975,
             "active": true,
-            "last_config": "1405/09/08 23:26"
+            "last_config": "1405/09/08 23:42"
         },
         "filembad": {
             "configs": 973,
             "active": true,
-            "last_config": "1405/09/08 23:26"
+            "last_config": "1405/09/08 23:40"
         },
         "iranconnecting": {
-            "configs": 948,
+            "configs": 949,
             "active": true,
-            "last_config": "1405/09/08 23:29"
+            "last_config": "1405/09/08 23:42"
         },
         "CafeTweetFa": {
             "configs": 970,
             "active": true,
-            "last_config": "1405/09/08 23:31"
+            "last_config": "1405/09/08 23:44"
         },
         "ایرانی ـروید": {
             "configs": 992,
@@ -132,12 +132,12 @@
         "lebertad": {
             "configs": 496,
             "active": true,
-            "last_config": "1405/09/08 23:29"
+            "last_config": "1405/09/08 23:45"
         },
         "meliproxyy": {
             "configs": 498,
             "active": true,
-            "last_config": "1405/09/08 21:57"
+            "last_config": "1405/09/08 23:41"
         },
         "v2ray_Extractor": {
             "configs": 999,
@@ -152,7 +152,7 @@
         "v2ray_free_conf": {
             "configs": 388,
             "active": true,
-            "last_config": "1405/09/08 23:27"
+            "last_config": "1405/09/08 23:46"
         },
         "vpnfail_v2ray": {
             "configs": 965,
@@ -160,7 +160,7 @@
             "last_config": "1405/09/08 23:25"
         },
         "CryptoBooster2026": {
-            "configs": 195,
+            "configs": 194,
             "active": false,
             "last_config": "1405/05/27 01:58"
         }
