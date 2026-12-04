@@ -1,5 +1,5 @@
 {
-    "updated": "1405/09/13 04:34",
+    "updated": "1405/09/13 04:49",
     "ir_filter": {
         "source": "RIPE NCC",
         "cidr_network_count": 2554,
@@ -9,9 +9,9 @@
     "subscriptions": {
         "sub-full": 8114,
         "sub-full-echless": 8113,
-        "ir": 1671,
-        "ir-echless": 1671,
-        "ir-actual": 1431
+        "ir": 1670,
+        "ir-echless": 1670,
+        "ir-actual": 1430
     },
     "channels": {
         "ConfigsHUB2": {
@@ -20,14 +20,14 @@
             "last_config": "1405/04/15 20:37"
         },
         "ConfigsHUB": {
-            "configs": 1266,
+            "configs": 1267,
             "active": true,
-            "last_config": "1405/09/13 04:28"
+            "last_config": "1405/09/13 04:45"
         },
         "TheFreeConfigs": {
             "configs": 1191,
             "active": true,
-            "last_config": "1405/09/13 04:13"
+            "last_config": "1405/09/13 04:35"
         },
         "persianvpnhub": {
             "configs": 493,
@@ -42,7 +42,7 @@
         "NamiraConfigs": {
             "configs": 298,
             "active": true,
-            "last_config": "1405/09/13 04:29"
+            "last_config": "1405/09/13 04:39"
         },
         "vpnfreev2rayconfig": {
             "configs": 296,
@@ -77,7 +77,7 @@
         "Farah_VPN": {
             "configs": 999,
             "active": true,
-            "last_config": "1405/09/13 04:08"
+            "last_config": "1405/09/13 04:39"
         },
         "FreakConfig": {
             "configs": 991,
@@ -92,7 +92,7 @@
         "NamazVPN": {
             "configs": 1962,
             "active": true,
-            "last_config": "1405/09/13 04:22"
+            "last_config": "1405/09/13 04:42"
         },
         "SOSkeyNET": {
             "configs": 1969,
@@ -117,7 +117,7 @@
         "iranconnecting": {
             "configs": 893,
             "active": true,
-            "last_config": "1405/09/13 04:28"
+            "last_config": "1405/09/13 04:45"
         },
         "CafeTweetFa": {
             "configs": 970,
@@ -152,12 +152,12 @@
         "v2ray_free_conf": {
             "configs": 387,
             "active": true,
-            "last_config": "1405/09/13 04:29"
+            "last_config": "1405/09/13 04:44"
         },
         "vpnfail_v2ray": {
             "configs": 962,
             "active": true,
-            "last_config": "1405/09/13 04:25"
+            "last_config": "1405/09/13 04:42"
         },
         "CryptoBooster2026": {
             "configs": 154,
