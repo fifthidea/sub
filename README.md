@@ -17,7 +17,7 @@ The extractor currently supports the following proxy protocols:
 
 Every extracted configuration is validated after deduplication. The validator checks only the minimum fields required for V2Ray-compatible clients to parse a configuration.
 
-> Currently only **VLESS**, **VMess**, and **Trojan** are validated, as they make up the vast majority of extracted nodes.
+> Currently only **VLESS**, **VMess**, and **Trojan** are validated, as they make up the vast majority of extracted nodes. All other protocols are passed through.
 
 | Protocol   | Required fields                                                                                                                              |
 |------------|----------------------------------------------------------------------------------------------------------------------------------------------|
@@ -33,11 +33,12 @@ It does **not** validate optional fields such as `host`, `path`, `sni`, `flow`, 
 
 #  Deduplication
 
-Deduplication happens in two stages:
+Deduplication happens in multiple stages:
 
 - **Per-channel:** each Telegram channel is deduplicated before its own subscription is generated.
 - **Global:** all channels are merged and deduplicated again before generating the combined subscriptions.
 - **On Extraction** if `LIMIT_MODE = "UNIQUE"`
+- **After Removing ECH Parameter** to avoid same configs that only differ in ech parameter (only in ECHLess variant)
 
 ## Duplicate detection
 
@@ -47,6 +48,9 @@ The following differences are **ignored**:
 * Query parameter order
 * Markdown backticks (`` ` ``)
 * Upper/lowercase differences in `host` and `sni`
+* `security=` and `security=none` is treated as same.
+* `path=/` and no `path` query parameter is treated as same. (this is only true for configs that are VLESS and `type=tcp` + `headerType=http`)
+* if `encryption=none` and also `type=tcp`, then they don't matter if those query parameters are included in config uri or not.
 
 For example, these two configs are considered identical:
 
@@ -57,21 +61,34 @@ vless://...?host=a.com&sni=b.com&type=ws#Server A
 vless://...?type=ws&sni=B.Com&host=a.com#Server B
 ```
 
+Also:
+```text
+vless://...?path=&headerType=http&type=tcp&security=none#Server C
+```
+```text
+vless://...?path=/&headerType=http&type=tcp&security=#Server D
+```
+
+Then Also:
+```text
+vless://...?encryption=none&type=tcp&security=reality#Server E
+```
+```text
+vless://...&security=reality#Server F
+```
 ---
 
 ##  Generated Files
 
-| File                          | Description                                                                         |
-| ----------------------------- | ----------------------------------------------------------------------------------- |
-| `sub/*-base64.txt`            | Configs from merge pool encoded in base64                                           |
-| `sub/*-plaintxt.txt`          | Configs from merge pool in plaintext                                                |
-| `channels/*.txt`              | Validated and deduplicated configs collected from that channel.                     |
-| `stats.json`                  | Update time, subscription sizes, per-channel statistics and activity information.   |
-| `sub/sub-full-*.txt`          | includes all configs from merge pool.                                               |
-| `sub/ir.txt`                  | includes configs from merge pool in plaintext, where `server`, `host`, or `sni` is an Iranian IP, a domain resolving to an Iranian IP, or a `.ir` domain. atleast one condition has to match for a config to be included in `ir.txt`             |
-| `sub/ir-actual.txt`           | includes configs from merge pool in plaintext, where only `server` is an Iranian IP, a domain resolving to an Iranian IP, or a `.ir` domain. atleast one condition has to match for a config to be included in `ir-actual.txt`   |
-| `sub/ir-echless.txt`          | same as `sub/ir.txt` except included configs does not have `ech` parameter. All other parameters remain unchanged.         |
-| `sub/sub-full-plaintxt-echless.txt`          | same as `sub/sub-full-plaintxt.txt` except included configs does not have `ech` parameter. All other parameters remain unchanged.         |
+| File                       | Description                                                                         |
+| -------------------------- | ----------------------------------------------------------------------------------- |
+| `sub/*-base64.txt`         | Configs from merge pool encoded in base64                                           |
+| `sub/*-plaintext.txt`      | Configs from merge pool in plaintext                                                |
+| `channels/*.txt`           | Validated and deduplicated configs collected from that channel.                     |
+| `stats.json`               | Update time, subscription sizes, per-channel statistics and activity information.   |
+| `sub/sub-full-*.txt`       | includes all configs from merge pool. also there is an ECHLess variant where included configs does not have `ech` parameter. All other parameters remain unchanged.|
+| `sub/ir-*.txt`             | includes configs from merge pool, where `server`, `host`, or `sni` is an Iranian IP, a domain resolving to an Iranian IP, or a `.ir` domain. atleast one condition has to match for a config to be included in `ir.txt` also there is an ECHLess variant where included configs does not have `ech` parameter. All other parameters remain unchanged.|
+| `sub/ir-actual.txt`        | includes configs from merge pool,, where only `server` is an Iranian IP, a domain resolving to an Iranian IP, or a `.ir` domain. atleast one condition has to match for a config to be included in `ir-actual.txt`   |
 
 
 
@@ -188,6 +205,27 @@ The optional `"name"` field specifies a custom output filename. If omitted, the 
 
 `CHANNEL_WORKERS` defines number of cocurrent Telegram channel workers that fetch channels messages/configs. Keep in mind that if you use large values you will meet FloodWaitError from Telegram.
 
+# Want your own subscription generator?
+
+1. Fork this repository.
+2. Edit `update.py` and add your own channels.
+3. Add the required Telethon secrets in **Settings → Secrets and variables → Actions**.
+4. Enable the schedule in `.github/workflows/sub.yml` by uncommenting:
+```yaml
+#schedule:
+#  - cron: "*/15 * * * *"
+```
+
+> also change `timeout-minutes:` value which indicate after how many minutes, the workflow should be killed.
+
+> You can change the cron expression to any schedule you prefer.
+
+> For more reliable scheduling, consider using a Cloudflare Worker with GitHub API access to trigger the workflow. GitHub's built-in scheduled workflows may be delayed during peak traffic.
+
+> You may want to check other Optional Steps too.
+
+5. Run the workflow manually at least once.
+
 #  Telethon
 
 Telethon is required to fetch Telegram messages. If `TG_SESSION`, `TG_API_ID`, or `TG_API_HASH` are missing, the workflow will fail.
@@ -256,25 +294,6 @@ Open **Settings → Secrets and variables → Actions → New repository secret*
 | `TG_API_HASH` | Your API Hash                |
 | `TG_SESSION`  | The generated session string |
 
-# Want your own subscription generator?
-
-1. Fork this repository.
-2. Edit `update.py` and add your own channels.
-3. Add the required Telethon secrets in **Settings → Secrets and variables → Actions**.
-4. Enable the schedule in `.github/workflows/sub.yml` by uncommenting:
-```yaml
-#schedule:
-#  - cron: "*/15 * * * *"
-```
-
-> also change `timeout-minutes:` value which indicate after how many minutes, the workflow should be killed.
-
-> You can change the cron expression to any schedule you prefer.
-
-> For more reliable scheduling, consider using a Cloudflare Worker with GitHub API access to trigger the workflow. GitHub's built-in scheduled workflows may be delayed during peak traffic.
-
-5. Run the workflow manually at least once.
-
 ## Use a Cloudflare Worker for Scheduling (Optional)
 
 A Cloudflare Worker provides a more reliable workflow schedule than GitHub's built-in cron.
@@ -292,7 +311,7 @@ A Cloudflare Worker provides a more reliable workflow schedule than GitHub's bui
 5. Click **Generate token**.
 6. Copy the token (for example, `github_pat_xxx...`). You won't be able to view it again.
 
-### 2. Create a Cloudflare Worker
+### 2. Create and Configure a Cloudflare Worker
 
 1. Log in to **https://dash.cloudflare.com** (create an account if needed).
 2. Go to **Compute → Workers & Pages → Create Application**.
@@ -367,9 +386,14 @@ Comment out or remove the schedule from `.github/workflows/sub.yml`:
 
 > also change `timeout-minutes:` value which indicate after how many minutes, the workflow should be killed.
 
+## Upload subscription files to Rubika (Optional)(For Iranian users)
+
 # Security Notes
 
 - Never commit `TG_API_ID`, `TG_API_HASH`, or `TG_SESSION` to Git.
 - If you are using Cloudflare worker for workflow schedule, never commit your Github Token.
 - Never share `TG_SESSION`; it grants access to your Telegram account.
 - If it is ever leaked, revoke the session from **Telegram → Settings → Devices** and generate a new one.
+
+#To Do
+Add encrypted configs in .npvt and .npvs files to the merge pool using Pantegnos

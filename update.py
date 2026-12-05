@@ -1010,8 +1010,6 @@ async def main():
         with open(filename, "w", encoding="utf-8") as f:
             f.write("\n".join(configs))
 
-    write_subscription(os.path.join(SUB_OUTPUT_DIR, "sub-full-base64.txt"), merged)
-
     merged_echless = deduplicate_configs([
         remove_ech_parameter(cfg)
         for cfg in merged
@@ -1019,12 +1017,20 @@ async def main():
 
     ir_configs_echless = deduplicate_configs(ir_configs_echless)
 
-    write_plaintext(os.path.join(SUB_OUTPUT_DIR, "sub-full-plaintxt.txt"), merged)
-    write_plaintext(os.path.join(SUB_OUTPUT_DIR, "sub-full-plaintxt-echless.txt"), merged_echless)
+    write_plaintext(os.path.join(SUB_OUTPUT_DIR, "sub-full-plaintext.txt"), merged)
+    write_subscription(os.path.join(SUB_OUTPUT_DIR, "sub-full-base64.txt"), merged)
+        
+    write_plaintext(os.path.join(SUB_OUTPUT_DIR, "sub-full-echless-plaintext.txt"), merged_echless)
+    write_subscription(os.path.join(SUB_OUTPUT_DIR, "sub-full-echless-base64.txt"), merged_echless)
     
-    write_plaintext(os.path.join(SUB_OUTPUT_DIR, "ir.txt"), ir_configs)
-    write_plaintext(os.path.join(SUB_OUTPUT_DIR, "ir-echless.txt"), ir_configs_echless)
-    write_plaintext(os.path.join(SUB_OUTPUT_DIR, "ir-actual.txt"), ir_actual_configs)
+    write_plaintext(os.path.join(SUB_OUTPUT_DIR, "ir-plaintext.txt"), ir_configs)
+    write_subscription(os.path.join(SUB_OUTPUT_DIR, "ir-base64.txt"), ir_configs)
+    
+    write_plaintext(os.path.join(SUB_OUTPUT_DIR, "ir-echless-plaintext.txt"), ir_configs_echless)
+    write_subscription(os.path.join(SUB_OUTPUT_DIR, "ir-echless-base64.txt"), ir_configs_echless)
+    
+    write_plaintext(os.path.join(SUB_OUTPUT_DIR, "ir-actual-plaintext.txt"), ir_actual_configs)
+    write_subscription(os.path.join(SUB_OUTPUT_DIR, "ir-actual-base64.txt"), ir_actual_configs)
 
     now = datetime.now(tehran)
     jalali = jdatetime.datetime.fromgregorian(datetime=now)
