@@ -386,8 +386,6 @@ Comment out or remove the schedule from `.github/workflows/sub.yml`:
 
 > also change `timeout-minutes:` value which indicate after how many minutes, the workflow should be killed.
 
-## Upload subscription files to Rubika (Optional)(For Iranian users)
-
 # Security Notes
 
 - Never commit `TG_API_ID`, `TG_API_HASH`, or `TG_SESSION` to Git.
@@ -395,5 +393,6 @@ Comment out or remove the schedule from `.github/workflows/sub.yml`:
 - Never share `TG_SESSION`; it grants access to your Telegram account.
 - If it is ever leaked, revoke the session from **Telegram → Settings → Devices** and generate a new one.
 
-#To Do
+# To Do
 Add encrypted configs in .npvt and .npvs files to the merge pool using Pantegnos
+Add Upload subscription files to Rubika (Optional)(For Iranian users)
