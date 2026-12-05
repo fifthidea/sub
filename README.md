@@ -142,6 +142,16 @@ A config is included after validation and deduplication in `sub/ir.txt` if at le
 
 ---
 
+#### `ir-range.txt`
+
+Contains IR IP-Ranges in CIDR format \
+Used as a fallback if RIPE and IPDeny fail to fetch IR IP-Ranges. \
+Downloaded from: https://www.ip2location.com/free/visitor-blocker 
+
+Last update: **07 Jul 2026 13:41:41 GMT**
+
+---
+
 ##  Configuration
 
 Telegram channels and groups are configured in `update.py`.
