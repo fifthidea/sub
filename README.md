@@ -140,14 +140,6 @@ A config is included after validation and deduplication in `sub/ir.txt` if at le
 
 > nslookup results are stored in `dns_cache.json` for future runs (with expiry date of 30 days).
 
-#### `ir-range.txt`
-
-Contains IR IP-Ranges in CIDR format \
-Used as a fallback if RIPE and IPDeny fail to fetch IR IP-Ranges. \
-Downloaded from: https://www.ip2location.com/free/visitor-blocker 
-
-Last update: **07 Jul 2026 13:41:41 GMT**
-
 ---
 
 ##  Configuration
@@ -394,5 +386,5 @@ Comment out or remove the schedule from `.github/workflows/sub.yml`:
 - If it is ever leaked, revoke the session from **Telegram → Settings → Devices** and generate a new one.
 
 # To Do
-Add encrypted configs in .npvt and .npvs files to the merge pool using Pantegnos
-Add Upload subscription files to Rubika (Optional)(For Iranian users)
+- Add encrypted configs in .npvt and .npvs files to the merge pool using Pantegnos
+- Add Upload subscription files to Rubika (Optional)(For Iranian users)
