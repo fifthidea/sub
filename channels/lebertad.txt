@@ -1,3 +1,7 @@
+vless://c8c991f5-78b3-4224-918c-3b973fc1b42a@aisplay.ais.co.th:80?encryption=none&security=none&sni=d18hybc8il36ui.cloudfront.net&type=ws&host=d18hybc8il36ui.cloudfront.net&path=/zaya#Config
+vless://1af36694-b548-4b18-89a0-bc076eab4ed7@178.172.227.124:14430?encryption=none&security=none&type=ws&host=178.172.227.124&path=/vless#Config
+vless://4c687ae5-3a56-4269-950c-ea7306db566d@miva.netvia.ir:443?mode=auto&path=/&security=tls&alpn=h3,h2,http/1.1&encryption=none&insecure=0&host=nevra.netvia.ir&fp=chrome&type=xhttp&allowInsecure=0&sni=nevra.netvia.ir#Config
+vmess://eyJhZGQiOiIxMzQuMTk1LjE5Ni4yMTEiLCJhaWQiOiIwIiwiYWxwbiI6IiIsImZwIjoiIiwiaG9zdCI6IiIsImlkIjoiZjhjOGRjM2QtMGQzNy00NmIwLThiMzQtYTcyMzI4ODJmY2ZlIiwiaW5zZWN1cmUiOiIwIiwibmV0IjoidGNwIiwicGF0aCI6IiIsInBjcyI6IiIsInBvcnQiOiIxODAwMCIsInBzIjoiQ29uZmlnIDEgLSBAbGViZXJ0YWQiLCJzY3kiOiJhdXRvIiwic25pIjoiIiwidGxzIjoiIiwidHlwZSI6IiIsInYiOiIyIiwidmNuIjoiIn0=
 vless://fa7a7175-8216-47c3-98db-03778f85586c@185.206.168.176:8080?security=none&encryption=mlkem768x25519plus.native.0rtt.rjMwac1lGrL_MWci4CpVCtgEX2HucnId8RiSAYPh6Xs&host=tgju.org&headerType=http&type=tcp#Config
 vless://7e0d95bd-9a59-41d9-c7e7-6ed6f378a121@toolymusic.pcsfolder.ir:54801?security=reality&type=tcp&headerType=none&encryption=none&path=&sni=telewebion.ir&fp=firefox&pbk=_smP2DagpmFYrm52Q2YekfWUQ9yjKO6peKWCb9d1jWo&sid=8dcc0808&spx=/#Config
 vless://b856294d-5767-4878-8cf5-c1d5ffbfb284@dl1.mbndadwsdf132131.torkey.ir:443?encryption=none&security=reality&type=tcp&headerType=none&flow=xtls-rprx-vision&sni=www.samsung.com&fp=chrome&pbk=MnhL-gBMmVwS3TDfl6rMbGmMhfpFCQQ1QCuefgztY2U&sid=7670b1aff090e4f0#Config
@@ -483,7 +487,3 @@ vless://ce8faf30-b1d6-4a53-95a0-8520dc609db3@85.208.69.43:33055/?type=tcp&encryp
 vless://fa68695f-0b9a-444b-9c7a-654cdc44203d@d6ae3ft.pl4.nodegate.club:443/?type=tcp&encryption=none&flow=xtls-rprx-vision&sni=d6ae3ft.pl4.nodegate.club&security=reality&pbk=Q5IWzeQE1M2PctmDG25MT_De3eMjeSryfUQR4mtsgw0&sid=187fa174c9540a27#Config
 vless://e57ce64d-5a1a-4a90-96df-9e1bd3ad26e4@138.124.125.193:10444/?type=tcp&encryption=none&flow=xtls-rprx-vision&sni=ads.x5.ru&security=reality&pbk=0oTkcqwLTUNLnSOP-VUWErmy6usAIg-biBE6ioZO-Vo&sid=8debcf36f1cc69ff#Config
 vless://bb91dcce-035d-4759-b2d5-bd5bd63a283c@lt.glassgrove.cloud:443/?type=tcp&encryption=none&flow=xtls-rprx-vision&sni=lt.glassgrove.cloud&security=reality&pbk=QPj-ZKNv0duWyAyI8vbBedzxtoansEwxi9SF4XEJWjQ&sid=a1ab5a56bcca15#Config
-vless://53a44f0c-a480-4042-802c-92e796ed77c9@196.196.149.13:25661?encryption=none&flow=xtls-rprx-vision&fp=&pbk=6KMo18LYdywJS5XccfIC2cRHxPrJ51MIMOHpqa5MRT4&security=reality&sid=515609a16c7e755d&sni=drive-spain.peregrine-sub.net&type=tcp#Config
-vless://7d90f043-ed7f-40c9-ac2f-352987904958@OV-Germany1.09vpn.com:80?encryption=none&host=OV-Germany1.09vpn.com&path=/vless/&security=none&type=ws#Config
-vless://8da1175f-1e42-433d-9157-2daf1644635d@91.107.134.211:2094?security=&encryption=none&headerType=&type=tcp#Config
-vless://8da1175f-1e42-433d-9157-2daf1644635d@client0.ryne-x.ir:2095?security=&encryption=none&headerType=&type=tcp#Config
